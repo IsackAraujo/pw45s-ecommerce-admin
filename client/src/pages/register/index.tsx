@@ -31,12 +31,12 @@ export const RegisterPage = () => {
         toast.current?.show({
           severity: "success",
           summary: "Sucesso",
-          detail: "Usuário cadastrado com sucesso.",
-          life: 3000,
+          detail: "Cadastro realizado! Aguarde a ativação da sua conta pelo administrador.",
+          life: 4000,
         });
         setTimeout(() => {
           navigate("/login");
-        }, 1000);
+        }, 2500);
       } else {
         toast.current?.show({
           severity: "error",

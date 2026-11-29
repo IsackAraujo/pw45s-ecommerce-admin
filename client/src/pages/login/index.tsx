@@ -10,8 +10,6 @@ import { useAuth } from "@/context/hooks/use-auth";
 import AuthService from "@/services/auth-service";
 import { Toast } from "primereact/toast";
 
-import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
-
 export const LoginPage = () => {
   const {
     control,
@@ -23,17 +21,7 @@ export const LoginPage = () => {
   const toast = useRef<Toast>(null);
   const [loading, setLoading] = useState(false);
 
-  const { handleLogin, handleLoginSocial } = useAuth();
-
-  //Autenticação GOOGLE
-  const onSuccess = (response: CredentialResponse) => {
-    console.log(response);
-
-    if (response.credential) {
-      handleLoginSocial(response.credential);
-    }
-
-  }
+  const { handleLogin } = useAuth();
 
   const onSubmit = async (userLogin: IUserLogin) => {
     setLoading(true);
@@ -55,8 +43,8 @@ export const LoginPage = () => {
         toast.current?.show({
           severity: "error",
           summary: "Erro",
-          detail: "Falha ao efetuar login.",
-          life: 3000,
+          detail: "Usuário ou senha inválidos, ou conta ainda não ativada pelo administrador.",
+          life: 4000,
         });
       }
     } catch (error) {
@@ -132,22 +120,6 @@ export const LoginPage = () => {
               className="w-full"
               loading={loading || isSubmitting}
               disabled={loading || isSubmitting}
-            />
-          </div>
-          <div className="flex justify-content-center mb-3">
-            <GoogleLogin
-              locale="pt-BR"
-              onSuccess={onSuccess}
-              type="standard"              
-              size="large"
-              onError={() => {
-                toast.current?.show({
-                  severity: "error",
-                  summary: "Erro",
-                  detail: "Falha ao efetuar autenticação com o Google.",
-                  life: 3000,
-                });                
-              }}
             />
           </div>
         </form>

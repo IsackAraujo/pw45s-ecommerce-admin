@@ -10,9 +10,8 @@ import { applyTheme, getSavedTheme } from "@/commons/theme";
 
 const TopMenu: React.FC = () => {
   const navigate = useNavigate();
-  const user = "user@email.com";
   const [darkMode, setDarkMode] = useState<boolean>(() => getSavedTheme() === "dark");
-  const { authenticated, handleLogout, hasPermission } = useAuth();
+  const { authenticated, authenticatedUser, handleLogout, hasPermission } = useAuth();
 
   useEffect(() => {
     applyTheme(darkMode ? "dark" : "light");
@@ -25,40 +24,21 @@ const TopMenu: React.FC = () => {
 
   const items: MenuItem[] = authenticated
     ? [
-        { label: "Home", icon: "pi pi-home", command: () => navigate("/") },
-        {
-          label: "Categorias",
-          icon: "pi pi-box",
-          items: [
-            {
-              label: "Listar",
-              icon: "pi pi-list",
-              command: () => navigate("/categories"),
-            },
-            {
-              label: "Novo",
-              icon: "pi pi-plus",
-              command: () => navigate("/categories/new"),
-            },
-          ],
-        },
-        {
-          label: "Produtos",
-          icon: "pi pi-box",
-          items: [
-            {
-              label: "Listar",
-              icon: "pi pi-list",
-              command: () => navigate("/products"),
-            },
-            {
-              label: "Novo",
-              icon: "pi pi-plus",
-              command: () => navigate("/products/new"),
-            },
-          ],
-        },
-        hasPermission("ROLE_ADMIN") ? { label: "Prod. Show", icon: "pi pi-search", command: () => navigate("/products/show") } : {},
+        { label: "Dashboard", icon: "pi pi-chart-bar", command: () => navigate("/") },
+        { label: "Pedidos", icon: "pi pi-shopping-cart", command: () => navigate("/orders") },
+        ...(hasPermission("ROLE_ADMIN")
+          ? [
+              { label: "Usuários", icon: "pi pi-users", command: () => navigate("/users") },
+              {
+                label: "Cadastros",
+                icon: "pi pi-box",
+                items: [
+                  { label: "Categorias", icon: "pi pi-list", command: () => navigate("/categories") },
+                  { label: "Produtos", icon: "pi pi-list", command: () => navigate("/products") },
+                ],
+              },
+            ]
+          : []),
       ]
     : [];
 
@@ -73,7 +53,7 @@ const TopMenu: React.FC = () => {
         height={32}
         style={{ objectFit: "contain" }}
       />
-      <span className="font-bold text-lg hidden sm:block">PW44S</span>
+      <span className="font-bold text-lg hidden sm:block">E-commerce Admin</span>
     </div>
   );
 
@@ -100,7 +80,7 @@ const TopMenu: React.FC = () => {
 
       {authenticated && (
         <>
-          <span className="font-semibold hidden sm:block">{user}</span>
+          <span className="font-semibold hidden sm:block">{authenticatedUser?.displayName}</span>
           <Avatar
             image="https://api.dicebear.com/9.x/bottts-neutral/svg?seed=Caleb"
             shape="square"
