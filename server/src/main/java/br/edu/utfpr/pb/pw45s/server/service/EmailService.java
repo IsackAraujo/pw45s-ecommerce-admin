@@ -2,6 +2,7 @@ package br.edu.utfpr.pb.pw45s.server.service;
 
 import br.edu.utfpr.pb.pw45s.server.model.Document;
 import br.edu.utfpr.pb.pw45s.server.model.Order;
+import br.edu.utfpr.pb.pw45s.server.model.User;
 import br.edu.utfpr.pb.pw45s.server.storage.service.StorageService;
 import jakarta.mail.internet.MimeMessage;
 import lombok.extern.slf4j.Slf4j;
@@ -54,6 +55,26 @@ public class EmailService {
         } catch (Exception e) {
             log.error("Erro ao enviar e-mail para {} sobre o pedido {}: {}",
                     to, order.getId(), e.getMessage());
+        }
+    }
+
+    public void sendAccountActivated(User user, String perfil) {
+        if (user.getEmail() == null || user.getEmail().isBlank()) {
+            return;
+        }
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, "UTF-8");
+            helper.setFrom(from);
+            helper.setTo(user.getEmail());
+            helper.setSubject("Sua conta foi ativada");
+            helper.setText("<h2>Olá, " + user.getDisplayName() + "!</h2>"
+                    + "<p>Sua conta no painel administrativo foi ativada com o perfil <b>" + perfil + "</b>.</p>"
+                    + "<p>Você já pode acessar o sistema com o usuário <b>" + user.getUsername() + "</b>.</p>", true);
+            mailSender.send(message);
+            log.info("E-mail de ativação enviado para {} ({})", user.getUsername(), user.getEmail());
+        } catch (Exception e) {
+            log.error("Erro ao enviar e-mail de ativação para {}: {}", user.getUsername(), e.getMessage());
         }
     }
 

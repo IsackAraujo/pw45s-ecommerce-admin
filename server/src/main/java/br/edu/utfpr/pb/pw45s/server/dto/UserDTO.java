@@ -1,5 +1,6 @@
 package br.edu.utfpr.pb.pw45s.server.dto;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -21,6 +22,10 @@ public class UserDTO {
     @NotNull
     @Size(min = 4, max = 50)
     private String displayName;
+
+    @NotNull
+    @Email
+    private String email;
 
     @NotNull
     @Size(min = 6)

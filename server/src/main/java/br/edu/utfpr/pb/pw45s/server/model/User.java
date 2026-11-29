@@ -42,6 +42,8 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private AuthProvider provider;
 
+    private String email;
+
     @Column(nullable = false)
     private boolean ativo;
 

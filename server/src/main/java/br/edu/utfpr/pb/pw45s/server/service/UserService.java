@@ -26,11 +26,14 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthorityRepository authorityRepository;
+    private final EmailService emailService;
 
-    public UserService(UserRepository userRepository, AuthorityRepository authorityRepository) {
+    public UserService(UserRepository userRepository, AuthorityRepository authorityRepository,
+                       EmailService emailService) {
         this.userRepository = userRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
         this.authorityRepository = authorityRepository;
+        this.emailService = emailService;
     }
 
     public void save(User user) {
@@ -73,10 +76,16 @@ public class UserService {
             throw new BusinessException("Defina um perfil antes de ativar o usuário.");
         }
 
+        boolean wasActive = user.isAtivo();
         user.setAtivo(dto.getAtivo());
         userRepository.save(user);
         log.info("Usuário {} atualizado por {}: ativo={}, perfil={}",
                 user.getUsername(), adminUsername, dto.getAtivo(), dto.getPerfil());
-        return new UserAdminDTO(user);
+
+        UserAdminDTO result = new UserAdminDTO(user);
+        if (!wasActive && dto.getAtivo()) {
+            emailService.sendAccountActivated(user, result.getPerfil());
+        }
+        return result;
     }
 }

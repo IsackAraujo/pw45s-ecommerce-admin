@@ -14,6 +14,7 @@ public class UserAdminDTO {
     private Long id;
     private String username;
     private String displayName;
+    private String email;
     private boolean ativo;
     private String perfil;
 
@@ -21,6 +22,7 @@ public class UserAdminDTO {
         this.id = user.getId();
         this.username = user.getUsername();
         this.displayName = user.getDisplayName();
+        this.email = user.getEmail();
         this.ativo = user.isAtivo();
         if (user.getUserAuthorities() != null) {
             for (Authority authority : user.getUserAuthorities()) {
