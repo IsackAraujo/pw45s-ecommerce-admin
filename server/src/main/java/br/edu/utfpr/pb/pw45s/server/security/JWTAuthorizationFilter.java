@@ -52,6 +52,9 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
                             .getSubject();
             if (username != null) {
                 User user = (User) authService.loadUserByUsername(username);
+                if (!user.isEnabled()) {
+                    return null;
+                }
                 return new UsernamePasswordAuthenticationToken(username, null,
                                     user.getAuthorities());
             }

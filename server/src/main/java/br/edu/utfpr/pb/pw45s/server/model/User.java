@@ -42,6 +42,9 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private AuthProvider provider;
 
+    @Column(nullable = false)
+    private boolean ativo;
+
     @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
     @JoinTable(name = "tb_user_authorities",
         joinColumns = @JoinColumn(name = "user_id", referencedColumnName = "id"),
@@ -80,7 +83,7 @@ public class User implements UserDetails {
     @Override
     @Transient
     public boolean isEnabled() {
-        return true;
+        return ativo;
     }
 
     @Override

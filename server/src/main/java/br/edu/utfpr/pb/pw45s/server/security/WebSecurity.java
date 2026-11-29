@@ -68,13 +68,19 @@ public class WebSecurity {
                 //permite que a rota "/h2-console" seja acessada por qualquer requisição mesmo o usuário não estando autenticado
                 .requestMatchers("/h2-console/**").permitAll()
 
-                .requestMatchers("/products/**").permitAll()
-                .requestMatchers("/categories/**").permitAll()
-                //as demais rotas da aplicação só podem ser acessadas se o usuário estiver autenticado
-
                 .requestMatchers("/v3/**").permitAll()
                 .requestMatchers("/api-docs/**").permitAll()
                 .requestMatchers("/swagger-ui/**").permitAll()
+                .requestMatchers("/swagger-ui.html").permitAll()
+
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                .requestMatchers(HttpMethod.GET, "/orders/**").hasAnyRole("ADMIN", "OPERADOR", "VISUALIZADOR")
+                .requestMatchers("/orders/**").hasAnyRole("ADMIN", "OPERADOR")
+                .requestMatchers("/dashboard/**").hasAnyRole("ADMIN", "OPERADOR", "VISUALIZADOR")
+
+                .requestMatchers(HttpMethod.GET, "/products/**", "/categories/**").authenticated()
+                .requestMatchers("/products/**", "/categories/**").hasRole("ADMIN")
 
                 .anyRequest().authenticated()
         );
