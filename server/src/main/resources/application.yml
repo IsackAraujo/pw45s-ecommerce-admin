@@ -21,6 +21,27 @@ spring:
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+app:
+  mail:
+    from: loja@ecommerce.com
+
+logging:
+  file:
+    name: logs/ecommerce.log
 
 storage:
   endpoint: http://127.0.0.1:9000
