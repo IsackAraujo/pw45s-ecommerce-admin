@@ -47,3 +47,117 @@ export interface IProduct {
   imageFileName?: string;
   imageFile?: string;
 }
+export type OrderStatus =
+  | "AGUARDANDO_PAGAMENTO"
+  | "PAGO"
+  | "EM_SEPARACAO"
+  | "EM_TRANSPORTE"
+  | "ENTREGUE"
+  | "CANCELADO";
+
+export type DocumentType = "NOTA_FISCAL" | "COMPROVANTE_PAGAMENTO" | "OUTRO";
+
+export interface IPage<T> {
+  content: T[];
+  page: {
+    size: number;
+    number: number;
+    totalElements: number;
+    totalPages: number;
+  };
+}
+
+export interface IUserAdmin {
+  id: number;
+  username: string;
+  displayName: string;
+  ativo: boolean;
+  perfil?: string;
+}
+
+export interface IUserAdminUpdate {
+  ativo: boolean;
+  perfil?: string;
+}
+
+export interface IOrderList {
+  id: number;
+  orderDate: string;
+  status: OrderStatus;
+  total: number;
+  customerName: string;
+  trackingCode?: string;
+}
+
+export interface ICustomer {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface IOrderItem {
+  id: number;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  subtotal: number;
+}
+
+export interface IDocument {
+  id: number;
+  type: DocumentType;
+  originalName: string;
+  contentType: string;
+  uploadDate: string;
+  userName?: string;
+}
+
+export interface IStatusHistory {
+  id: number;
+  previousStatus?: OrderStatus;
+  newStatus: OrderStatus;
+  note?: string;
+  changedAt: string;
+  userName?: string;
+}
+
+export interface IOrderDetail {
+  id: number;
+  orderDate: string;
+  status: OrderStatus;
+  total: number;
+  trackingCode?: string;
+  customer: ICustomer;
+  items: IOrderItem[];
+  documents: IDocument[];
+  history: IStatusHistory[];
+  nextStatuses: OrderStatus[];
+}
+
+export interface IStatusChange {
+  status: OrderStatus;
+  note?: string;
+  trackingCode?: string;
+}
+
+export interface IOrderFilter {
+  status?: OrderStatus;
+  customer?: string;
+  start?: string;
+  end?: string;
+  page: number;
+  size: number;
+  sort?: string;
+}
+
+export interface IMonthlySales {
+  month: string;
+  total: number;
+}
+
+export interface IDashboard {
+  totalOrders: number;
+  ordersByStatus: Record<string, number>;
+  monthlySales: IMonthlySales[];
+  totalSales: number;
+}
