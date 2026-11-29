@@ -1,6 +1,7 @@
 export interface IUserRegister {
   displayName: string;
   username: string;
+  email: string;
   password: string;
 }
 
@@ -71,6 +72,7 @@ export interface IUserAdmin {
   id: number;
   username: string;
   displayName: string;
+  email?: string;
   ativo: boolean;
   perfil?: string;
 }

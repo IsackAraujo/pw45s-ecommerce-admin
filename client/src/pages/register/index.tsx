@@ -16,7 +16,7 @@ export const RegisterPage = () => {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<IUserRegister>({
-    defaultValues: { username: "", password: "", displayName: "" },
+    defaultValues: { username: "", email: "", password: "", displayName: "" },
   });
   const { signup } = AuthService;
   const [loading, setLoading] = useState(false);
@@ -101,6 +101,28 @@ export const RegisterPage = () => {
           </div>
 
           <div>
+            <label className="block mb-2">E-mail</label>
+            <Controller
+              name="email"
+              control={control}
+              rules={{
+                required: "Campo obrigatório",
+                pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "E-mail inválido" },
+              }}
+              render={({ field }) => (
+                <InputText
+                  {...field}
+                  className={classNames({ "p-invalid": errors.email })}
+                  placeholder="Ex: joao@email.com"
+                />
+              )}
+            />
+            {errors.email && (
+              <small className="p-error">{errors.email.message}</small>
+            )}
+          </div>
+
+          <div>
             <label className="block mb-2">Senha</label>
             <Controller
               name="password"
@@ -108,6 +130,10 @@ export const RegisterPage = () => {
               rules={{
                 required: "Campo obrigatório",
                 minLength: { value: 6, message: "Mínimo 6 caracteres" },
+                pattern: {
+                  value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).*$/,
+                  message: "A senha precisa ter letra minúscula, maiúscula e número",
+                },
               }}
               render={({ field }) => (
                 <Password

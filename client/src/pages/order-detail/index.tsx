@@ -115,6 +115,19 @@ export const OrderDetailPage = () => {
     }
   };
 
+  const handleDownloadDocument = async (document: IDocument) => {
+    const blob = await OrderService.downloadDocument(document.id);
+    if (blob) {
+      const link = window.document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = document.originalName;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } else {
+      showMessage(false, "Não foi possível baixar o documento.");
+    }
+  };
+
   if (!order) {
     return (
       <div className="p-4">
@@ -247,12 +260,20 @@ export const OrderDetailPage = () => {
           <Column
             header="Ações"
             body={(doc: IDocument) => (
-              <Button
-                icon="pi pi-external-link"
-                className="p-button-sm p-button-text"
-                onClick={() => handleOpenDocument(doc)}
-                tooltip="Visualizar"
-              />
+              <div className="flex gap-2">
+                <Button
+                  icon="pi pi-external-link"
+                  className="p-button-sm p-button-text"
+                  onClick={() => handleOpenDocument(doc)}
+                  tooltip="Visualizar"
+                />
+                <Button
+                  icon="pi pi-download"
+                  className="p-button-sm p-button-text"
+                  onClick={() => handleDownloadDocument(doc)}
+                  tooltip="Baixar"
+                />
+              </div>
             )}
           />
         </DataTable>

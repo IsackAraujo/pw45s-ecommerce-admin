@@ -67,6 +67,7 @@ Todos com a senha `123`.
 | VISUALIZADOR | Apenas leitura: dashboard, pedidos e anexos |
 
 Novos usuários se cadastram pela tela de cadastro e ficam inativos até um ADMIN atribuir um perfil e ativar a conta.
+Ao ser ativado, o usuário recebe um e-mail avisando que já pode acessar o sistema.
 
 ## Ciclo de vida do pedido
 

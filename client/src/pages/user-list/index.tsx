@@ -89,6 +89,7 @@ export const UserListPage = () => {
         <Column field="id" header="ID" style={{ width: "8%" }} />
         <Column field="displayName" header="Nome" />
         <Column field="username" header="Usuário" />
+        <Column field="email" header="E-mail" />
         <Column
           header="Situação"
           body={(user: IUserAdmin) => (
