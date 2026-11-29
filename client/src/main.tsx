@@ -13,7 +13,6 @@ import "primeflex/primeflex.css"; //flex utilities
 import { applyTheme, getSavedTheme } from "@/commons/theme";
 
 import { AuthProvider } from "@/context/AuthContext";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 
 // O tema (claro ou escuro) é aplicado antes de renderizar a aplicação, em todas as páginas
 applyTheme(getSavedTheme());
@@ -22,11 +21,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <PrimeReactProvider>
-        <GoogleOAuthProvider clientId="310109923674-la5thl4s4t0b2ajp6acdhq7tra74dn31.apps.googleusercontent.com">
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </GoogleOAuthProvider>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </PrimeReactProvider>
     </BrowserRouter>
   </StrictMode>

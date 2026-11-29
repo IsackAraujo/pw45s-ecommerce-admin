@@ -13,7 +13,6 @@ interface AuthContextType {
   handleLogin: (authenticationResponse: AuthenticationResponse) => Promise<any>;
   handleLogout: () => void;
   hasPermission: (permission: string) => boolean;
-  handleLoginSocial: (idToken: string) => void;
 }
 
 interface AuthProviderProps {
@@ -82,19 +81,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
             );
   }
 
-  const handleLoginSocial = async(idToken: string) => {    
-    api.defaults.headers.common["Auth-Id-Token"] = `Bearer ${idToken}`;
-    const response = await api.post("/auth-social");
-    console.log(response);
-    api.defaults.headers.common["Auth-Id-Token"] = "";
-    localStorage.setItem("token", JSON.stringify(response.data.token));
-    localStorage.setItem("user", JSON.stringify(response.data.user));
-    api.defaults.headers.common["Authorization"] = `Bearer ${response.data.token}`;
-    setAuthenticatedUser(response.data.user);
-    setAuthenticated(true);
-    navigate("/");
-  }
-
   return (
     <AuthContext.Provider
       value={{
@@ -103,7 +89,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         handleLogin,
         handleLogout,
         hasPermission,
-        handleLoginSocial,
       }}
     >
       {children}
